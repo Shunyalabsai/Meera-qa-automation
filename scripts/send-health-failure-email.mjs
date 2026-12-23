@@ -2,7 +2,7 @@
 /**
  * ============================================================================
  * 5-Minute API Health Check Failure Alert Dispatcher
- * Target Recipient: yamini@shunyalabs.in
+ * Target Recipient: set via the ALERT_EMAIL environment variable (GitHub secret)
  * ============================================================================
  */
 import fs from "node:fs";
@@ -11,8 +11,13 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const resultsJsonFile = path.join(root, "test-results/results.json");
-const RECIPIENT_EMAIL = process.env.ALERT_EMAIL || "yamini@shunyalabs.in";
+const RECIPIENT_EMAIL = process.env.ALERT_EMAIL || "";
 const GAS_WEBHOOK_URL = process.env.GAS_WEBHOOK_URL || "";
+
+if (!RECIPIENT_EMAIL) {
+  console.log("No ALERT_EMAIL set; skipping failure alert.");
+  process.exit(0);
+}
 
 function stripAnsi(text) {
   return String(text ?? "").replace(/\[[0-9;]*m/g, "");

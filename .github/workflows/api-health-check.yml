@@ -45,10 +45,10 @@ jobs:
         run: |
           npx playwright test e2e/tests/suite/api/health.spec.ts --project=api
 
-      - name: Send Failure Alert to yamini@shunyalabs.in (On Probe Failure)
+      - name: Send Failure Alert (On Probe Failure)
         if: failure()
         env:
-          ALERT_EMAIL: "yamini@shunyalabs.in"
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           GAS_WEBHOOK_URL: ${{ secrets.GAS_WEBHOOK_URL }}
         run: |
           node scripts/send-health-failure-email.mjs
