@@ -6,7 +6,7 @@
  *
  * Capabilities:
  * 1. 5-Minute API Health Probes: Probes entry point, JS bundle, and webhooks every 5 minutes.
- * 2. Instant Failure Alerting: Automatically emails yamini@shunyalabs.in if any API check fails.
+ * 2. Instant Failure Alerting: Automatically emails the configured ALERT_EMAIL recipient if any API check fails.
  * 3. Daily Scheduled Smoke Suite (4:00 AM & 5:00 PM IST): Dispatches full smoke test runs.
  * 4. Master Dashboard Logging: Records execution history in Google Sheets.
  * ============================================================================
@@ -26,7 +26,7 @@ var CONFIG = {
   SPREADSHEET_ID: '1QbaJTyhdn1eNIIJkOFbglgyYkpffuN4I2GYUTrhcEvc',
   SMOKE_EVENT_TYPE: 'meera_scheduled_run',
   HEALTH_EVENT_TYPE: 'vap_health_check',
-  ALERT_EMAIL: PropertiesService.getScriptProperties().getProperty('ALERT_EMAIL') || 'yamini@shunyalabs.in'
+  ALERT_EMAIL: PropertiesService.getScriptProperties().getProperty('ALERT_EMAIL') || ''
 };
 
 /**

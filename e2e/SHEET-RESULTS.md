@@ -106,7 +106,7 @@ No manual `npm run sheet:update` needed for normal local runs.
 E2E_SHEET_AUTO_PUBLISH=true
 GOOGLE_RESULTS_SHEET_ID=1MgzIeVQOLdquLraUnPH33vm-MvWBcijYmIZerHMG7Ro
 GOOGLE_SERVICE_ACCOUNT_JSON=./meera-500407-7ed504955ec2.json
-GOOGLE_SHEET_REPO_URL=https://github.com/yamini-pal-singh/Meera-VAP-Yamini
+GOOGLE_SHEET_REPO_URL=https://github.com/your-org/your-results-repo
 ```
 
 | Env | Effect |
@@ -185,7 +185,7 @@ npm run sheet:catalog
   env:
     E2E_SHEET_AUTO_PUBLISH: "true"
     GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-    GOOGLE_SHEET_REPO_URL: https://github.com/yamini-pal-singh/Meera-VAP-Yamini
+    GOOGLE_SHEET_REPO_URL: https://github.com/your-org/your-results-repo
 ```
 
 ## Section tabs
